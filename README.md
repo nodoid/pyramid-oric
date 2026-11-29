@@ -1,7 +1,8 @@
 # The Pyramid — Oric-1 / Atmos port
 
 A 6502 assembly port of *The Pyramid* (Fantasy Software, 1983, ZX Spectrum) for the
-Oric-1 / Atmos, rendering in HIRES (240×200) and loading from a `.tap` file.
+Oric-1 / Atmos, rendering in HIRES (240×200) and loading from a `.tap` file or a
+bootable disk image.
 
 ![Title screen](docs/title.png)
 ![Chamber](docs/chamber_oricutron.png)
@@ -46,9 +47,10 @@ Outputs:
 
 | file | purpose |
 | --- | --- |
-| `build/PYRAMID.TAP` | the game, autoruns on `CLOAD""` (15571 bytes, `$2540-$61FD`) |
+| `build/PYRAMID.TAP` | the game, autoruns on `CLOAD""` (15576 bytes, `$2540-$6202`) |
 | `build/PYRAMID_DEMO.TAP` | same build with the title skipped (used for automated emulator captures) |
 | `dist/PYRAMID.TAP` | a built copy of the game, committed so it can be run without cc65 |
+| `dist/PYRAMID.dsk` | the same game on a bootable Sedoric disk (Microdisc), autorun |
 | `build/PYRAMID.BIN` | raw binary, load address `$2540` |
 | `build/pyramid.lbl` | label file used by the test harness |
 
@@ -62,6 +64,15 @@ oricutron -R soft --turbotape on -t build/PYRAMID.TAP
 
 The game loads at `$2540` (`PYRAMID`), enables HIRES and draws the title screen.
 Press **SPACE** to start.
+
+From the disk image, with a Microdisc controller fitted:
+
+```sh
+oricutron -m atmos -R soft -k microdisc -d dist/PYRAMID.dsk
+```
+
+Boot it and Sedoric 3 comes up, then runs the game (the disk's INIST is
+`CLS:PYRAMID`). The tape and the disk carry the same binary.
 
 ## Controls
 

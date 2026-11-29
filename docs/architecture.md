@@ -10,7 +10,7 @@ tools/genchambers.py -> src/chambers.inc   (per-chamber data, 174 alien sprites)
              |
       ca65 -> ld65 (src/pyramid.cfg) -> build/PYRAMID.BIN
              |
-      tools/mktap.py -> build/PYRAMID.TAP  (15571 bytes, $2540-$61FD)
+      tools/mktap.py -> build/PYRAMID.TAP  (15576 bytes, $2540-$6202)
 ```
 
 `build.sh` runs geninc, assembles, links twice (normal and `-D DEMO`, which skips the
@@ -23,8 +23,9 @@ title screen) and wraps both binaries in `.tap` files.
 | `$0000-$00AF` | zero page: game state (below) |
 | `$0100-$01FF` | stack — reset at the top of every chamber |
 | `$0300-$0303` | VIA: ORB (keyboard), DDRB, DDRA |
+| `$0314` | Microdisc control — written once at start to map the Oric ROM back |
 | `$030C` / `$030F` | VIA PCR (AY BDIR/BC1) and ORA (AY data) |
-| `$2540-$61FD` | the whole program: code, strings, tables, sprite data |
+| `$2540-$6202` | the whole program: code, strings, tables, sprite data |
 | `$A000-$BF3F` | HIRES screen, 8000 bytes, 40 per scanline |
 | `$BFDF` | ULA mode register |
 
@@ -191,6 +192,14 @@ The game sets the VIA up itself (`DDRA = $FF` so port A drives the AY data bus,
 `DDRB = $F7` so PB3 stays an input) rather than trusting the ROM's boot, since a tape
 autorun can take over early.
 
+The very first thing `start` does after switching to HIRES is write `$82` to `$0314`:
+when the game is loaded from the disk image, Sedoric and the Microdisc ROM have their
+own code over the top of the address space, and `$F561`/`$F590` would no longer be
+the BASIC ROM's keyboard and AY routines. Bits 1 and 7 of `$0314` bring the Oric ROM
+back and drop the disk ROM, so the two ROM calls work the same from tape and from
+disk. On a machine with no disk controller the address is not decoded and the write
+does nothing.
+
 ## Sound
 
 `WriteToAY` (`$F590`) is called with A = AY register, X = value; it does the VIA
@@ -209,4 +218,30 @@ volume zeroed at the end.
 
 The header is `00 00 $80 $C7 endHi endLo startHi startLo 00` — kind `$80` with the
 high bit set marks an autorun block, hence `$C7`. For this build that is start
-`$2540`, end `$61FD`, name `PYRAMID`.
+`$2540`, end `$6202`, name `PYRAMID`.
+
+## The disk image
+
+`dist/PYRAMID.dsk` is the same binary on a 3-inch disk, for machines with a
+Microdisc controller. It is an `MFM_DISK` container: a 256-byte header (one side, 21
+tracks, geometry 1) followed by one 6400-byte raw MFM track per track — 60 bytes of
+`$4E` gap, then per sector `12×$00`, `A1 A1 A1 FE`, the 4-byte ID (track, side,
+sector, size), a CCITT CRC, `22×$22`, `12×$00`, `A1 A1 A1 FB`, 256 data bytes and a
+CRC.
+
+Inside is a standard Sedoric 3 disk:
+
+| | |
+| --- | --- |
+| label | `THE PYRAMID` |
+| file | `PYRAMID.COM`, `$2540-$6202`, exec `$2540`, 61 sectors |
+| INIST | `CLS:PYRAMID` — runs the game as soon as Sedoric boots |
+| system sectors | track 20: boot/init sector 1, VTOC sector 2, directory sector 4 |
+
+The track-0 boot code and the filesystem come from **Sedoric 3**, so the disk is
+bootable on its own. The image was produced with the OSDK/Euphoric `tap2dsk` V2.1
+(from `build/PYRAMID.TAP`, which stores the tape's own name, start and end), then
+converted from the old `ORICDISK` container to `MFM_DISK` — the 120-line Python
+converter that does this lives in the scratch tree, not in the repository, because
+the Sedoric DOS bytes it needs are not ours to vendor. `tools/checks.py` and the
+other harness tools use the tape builds; the disk is a distribution format only.

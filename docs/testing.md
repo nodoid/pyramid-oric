@@ -100,6 +100,20 @@ cd work/Oricutron.app/Contents/MacOS
 `docs/title.png` and `docs/chamber_oricutron.png` are screenshots of the running
 emulator (`screencapture -x -R640,266,640,462`), not of the simulator.
 
+The disk image is checked the same way, with a Microdisc controller instead of a
+tape:
+
+```sh
+./oricutron -m atmos -R soft -k microdisc -d ../../../dist/PYRAMID.dsk
+```
+
+Sedoric boots from the image and runs the game, which comes up on its title screen.
+That is the check that matters for the disk: the harness runs the tape builds, so it
+cannot catch a mistake in the disk image itself. When addressing the emulator window
+for a screenshot, use the process's own window (System Events, by pid): synthetic
+key presses only reach the machine while a key is physically held, so a booted disk
+can be photographed at the title screen but not driven into a chamber from a script.
+
 ## Limitations
 
 * Synthetic keystrokes into Oricutron are unreliable on this setup (keys only work

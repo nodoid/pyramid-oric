@@ -146,6 +146,9 @@ start:
         txs
         lda #$1C                ; HIRES, 50Hz
         sta $BFDF
+        lda #$82                ; disk boots (Microdisc/Sedoric) leave their own
+        sta $0314               ; code over the ROM: map the Oric ROM back in so
+                                ; ROM_READKBDCOL/ROM_WRITE_AY are the real ones
         lda #$FF                ; AY data bus on port A
         sta VIA_DDRA
         lda #$F7                ; keyboard rows out, PB3 (key data) in -- the

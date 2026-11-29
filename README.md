@@ -24,6 +24,15 @@ Between chambers the pyramid is drawn again with the route so far in red:
 
 ![Side by side](docs/comparison.png)
 
+## Documentation
+
+| page | contents |
+| --- | --- |
+| [docs/manual.md](docs/manual.md) | the player's manual — controls, crystals, force fields, routes, hints |
+| [docs/architecture.md](docs/architecture.md) | internals — memory map, HIRES layout, frame loop, zero page, chamber tables, tape format |
+| [docs/original.md](docs/original.md) | where each piece of chamber data came from and how the port was checked against the original |
+| [docs/testing.md](docs/testing.md) | the py65 harness, the checks, autoplay and the emulator captures |
+
 ## Build
 
 Requires [cc65](https://cc65.github.io) (`ca65`, `ld65`) and Python 3.
@@ -223,7 +232,7 @@ tools/checks.py      deterministic gameplay checks
 tools/shots.py       regenerates docs/ screenshots
 build.sh             build script
 dist/                committed copy of the built tape
-docs/                screenshots
+docs/                screenshots and the documentation pages
 work/                original tape, Fuse/Oricutron scratch, capture scripts (git-ignored)
 ```
 

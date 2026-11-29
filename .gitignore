@@ -1,0 +1,9 @@
+# build output
+build/
+*.o
+*.bin
+
+# emulator scratch: original tapes/snapshots, Oricutron source build, captures
+work/
+
+.DS_Store

@@ -222,6 +222,13 @@ tools/autoplay.py    headless player used for the chamber loop test
 tools/checks.py      deterministic gameplay checks
 tools/shots.py       regenerates docs/ screenshots
 build.sh             build script
+dist/                committed copy of the built tape
 docs/                screenshots
-work/                original tape, Fuse/Oricutron scratch, capture scripts
+work/                original tape, Fuse/Oricutron scratch, capture scripts (git-ignored)
 ```
+
+## Licence
+
+The DILLIGAF licence ("Do I Look Like I Give A F***"): do what you like with it -
+copy, change, sell, port it - with no attribution and no warranty. The full text is
+in [LICENSE](LICENSE). It is not an OSI-approved licence, which will surprise nobody.

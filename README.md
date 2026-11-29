@@ -31,6 +31,7 @@ Between chambers the pyramid is drawn again with the route so far in red:
 | [docs/manual.md](docs/manual.md) | the player's manual — controls, crystals, force fields, routes, hints |
 | [docs/architecture.md](docs/architecture.md) | internals — memory map, HIRES layout, frame loop, zero page, chamber tables, tape format |
 | [docs/original.md](docs/original.md) | where each piece of chamber data came from and how the port was checked against the original |
+| [docs/screens.md](docs/screens.md) | gallery — every screenshot and clip, captioned |
 | [docs/testing.md](docs/testing.md) | the py65 harness, the checks, autoplay and the emulator captures |
 
 ## Build
